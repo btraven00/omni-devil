@@ -1,15 +1,15 @@
 #!/usr/bin/env Rscript
 # DEVIL (Santacatterina, Tosato et al. 2026): negative binomial GLM per gene, sandwich covariance
-# clustered by donor, treated against control. --cuda: its GPU fit.
+# clustered by donor, treated against control. --device gpu: its CUDA fit.
 #
-#   Rscript devil.R --data_h5ad D.h5ad --output_dir O --name N [--cuda] [--threads 8]
+#   Rscript devil.R --data_h5ad D.h5ad --output_dir O --name N [--device cpu|gpu] [--threads 8]
 #
 # Contract: README.md.
 # ponytail: DEVIL is on GitHub only; installed at a fixed commit on first use (install.R). A conda
 # package or an image removes the network access and the compilation at run time.
 if (!requireNamespace("devil", quietly = TRUE)) {
     here <- dirname(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)))
-    system2(file.path(R.home("bin"), "Rscript"), c(file.path(here, "install.R"), if ("--cuda" %in% commandArgs()) "--with-cuda"))
+    system2(file.path(R.home("bin"), "Rscript"), c(file.path(here, "install.R"), if ("gpu" %in% commandArgs()) "--with-cuda"))
 }
 
 suppressPackageStartupMessages({library(Matrix); library(rhdf5)})
@@ -18,7 +18,7 @@ arg <- function(flag, default = NULL) {
     a <- commandArgs(trailingOnly = TRUE); i <- match(flag, a)
     if (is.na(i)) { if (is.null(default)) stop("missing ", flag); default } else a[i + 1]
 }
-cuda <- "--cuda" %in% commandArgs(trailingOnly = TRUE)
+cuda <- match.arg(arg("--device", "cpu"), c("cpu", "gpu")) == "gpu"
 threads <- as.integer(arg("--threads", "8"))
 name <- arg("--name"); out <- arg("--output_dir")
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
