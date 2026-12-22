@@ -7,9 +7,11 @@
 # Contract: README.md.
 # ponytail: DEVIL is on GitHub only; installed at a fixed commit on first use (install.R). A conda
 # package or an image removes the network access and the compilation at run time.
+# Under flock: a plan starts several fits at once, and they share the env's library.
 if (!requireNamespace("devil", quietly = TRUE)) {
     here <- dirname(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)))
-    system2(file.path(R.home("bin"), "Rscript"), c(file.path(here, "install.R"), if ("gpu" %in% commandArgs()) "--with-cuda"))
+    system2("flock", c(file.path(.libPaths()[1], ".omni-install.lock"), file.path(R.home("bin"), "Rscript"),
+                       file.path(here, "install.R"), if ("gpu" %in% commandArgs()) "--with-cuda"))
 }
 
 suppressPackageStartupMessages({library(Matrix); library(rhdf5)})
