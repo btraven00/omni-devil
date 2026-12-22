@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this module, please cite it and the method it wraps (README.md)."
+type: software
+title: "omni-devil: DEVIL (CPU and GPU) for the sc-brrr differential expression track"
+abstract: "Omnibenchmark module: negative binomial GLM with donor-clustered sandwich covariance (DEVIL), on CPU or with its CUDA fit; the hardware-parity pair of the DE track."
+authors:
+  - given-names: Ben
+    family-names: Carrillo
+    alias: btraven
+    orcid: "https://orcid.org/0009-0003-5704-4151"
+version: "0.1.0"
+license: MIT
+url: "https://github.com/btraven00/omni-devil"
+repository-code: "https://github.com/btraven00/omni-devil"
